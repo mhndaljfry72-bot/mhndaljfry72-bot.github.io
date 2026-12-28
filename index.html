@@ -1301,6 +1301,43 @@ addEventListener("resize", onScroll);
 
 setLang(saved === "en" ? "en" : "ar");
 }
+
+/* smooth, eased scroll for in-page links ("شاهد أعمالي", "تواصل معي", menu, side dots) */
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let anim = 0;
+  const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; root.style.scrollBehavior = ""; } };
+  ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, stop, { passive: true }));
+  function glide(el, hash) {
+    stop();
+    const pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    const goal = () => Math.max(0, Math.min(el.getBoundingClientRect().top + scrollY - pad, root.scrollHeight - innerHeight));
+    const from = scrollY, dist = Math.abs(goal() - from);
+    if (dist < 2) return;
+    const dur = Math.min(1800, Math.max(800, 600 + Math.sqrt(dist) * 12));
+    const t0 = performance.now();
+    root.style.scrollBehavior = "auto";
+    const step = now => {
+      const k = Math.min((now - t0) / dur, 1);
+      scrollTo(0, from + (goal() - from) * ease(k));
+      if (k < 1) anim = requestAnimationFrame(step);
+      else { anim = 0; root.style.scrollBehavior = ""; try { history.replaceState(null, "", hash); } catch (e) {} }
+    };
+    anim = requestAnimationFrame(step);
+  }
+  document.addEventListener("click", e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduce.matches) return;
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const hash = a.getAttribute("href");
+    const el = hash === "#top" ? document.body : hash.length > 1 && document.getElementById(hash.slice(1));
+    if (!el) return;
+    e.preventDefault();
+    requestAnimationFrame(() => glide(el, hash));
+  });
+})();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
