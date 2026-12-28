@@ -31,7 +31,7 @@
  --night:#0B1F1C;--mark:#EDE3D0;--fgc:237,227,208;--bgc:11,31,28}
 /* light mode: dark areas turn paper, text turns ink and teal; light sections keep their own colours */
 html[data-theme=light]{--ink:#F8F4EC;--teal:#EDE3D0;--sand:#16463F;--paper:#0B1F1C;--dim:#5C6D67;--line:rgba(11,31,28,.14);--mark:#0B1F1C;--fgc:11,31,28;--bgc:248,244,236;color-scheme:light}
-html[data-theme=light] .light,html[data-theme=light] .paper,html[data-theme=light] .reel,html[data-theme=light] .card .meta{--ink:#0B1F1C;--teal:#16463F;--sand:#EDE3D0;--paper:#F8F4EC;--dim:#9FB2AB;--line:rgba(237,227,208,.16);--fgc:237,227,208;--bgc:11,31,28}
+html[data-theme=light] .light,html[data-theme=light] .paper,html[data-theme=light] .card .meta{--ink:#0B1F1C;--teal:#16463F;--sand:#EDE3D0;--paper:#F8F4EC;--dim:#9FB2AB;--line:rgba(237,227,208,.16);--fgc:237,227,208;--bgc:11,31,28}
 html[data-theme=light] .works{background:#EDE3D0}
 html[data-theme=light] .clients{border-top:1px solid rgba(11,31,28,.08)}
 html[data-theme=light] .closing{background:#F2ECE0}
@@ -562,22 +562,6 @@ html[data-theme=light] .hl{background:#F4EFE5}
 .slot{border:1.5px dashed rgba(var(--fgc),.28);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--dim);font-size:14px;text-align:center;padding:16px}
 .slot::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--saf);opacity:.7}
 .note{margin-top:22px;color:var(--dim);font-size:14px}
-.reel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,5vw,72px);padding:clamp(22px,4vw,48px);border-radius:26px;margin-bottom:40px;background:radial-gradient(120% 120% at 70% 20%,#1d564d,#0B1F1C 70%);border:1px solid var(--line);overflow:hidden}
-.reel-info h3{margin:0;font-weight:900;font-size:clamp(30px,4vw,52px);line-height:1.15;color:var(--paper)}
-.reel-info p{margin:10px 0 0;font-size:clamp(17px,1.6vw,20px);color:var(--sand);max-width:420px}
-.reel-info .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.reel-info .tags span{font-size:13px;font-weight:700;color:var(--dim);border:1px solid var(--line);border-radius:14px;padding:4px 12px}
-.reel-btn{display:inline-flex;align-items:center;gap:14px;margin-top:30px;background:none;border:0;color:var(--paper);cursor:pointer;font:700 17px Cairo,sans-serif;padding:0}
-.reel-btn .play{width:62px;height:62px;border-radius:50%;background:var(--saf);display:grid;place-items:center;flex:none;transition:transform .3s;animation:ping 2.2s ease-out infinite}
-.reel-btn .play::after{content:"";border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent var(--night);margin-left:4px}
-.reel-btn:hover .play{transform:scale(1.08)}
-.reel-screen{position:relative;width:clamp(240px,26vw,340px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0B1F1C;box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 1px rgba(237,227,208,.12)}
-.reel-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0B1F1C}
-.reel-screen .big{position:absolute;inset:auto 0 13% 0;margin:0 auto;width:76px;height:76px;border-radius:50%;border:0;background:var(--saf);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,91,31,.18);transition:transform .25s}
-.reel-screen .big::after{content:"";border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--night);margin-left:5px}
-.reel-screen .big:hover{transform:scale(1.08)}
-.reel.playing .reel-screen .big{display:none}
-@media (max-width:760px){.reel{grid-template-columns:1fr;justify-items:center;text-align:center}.reel-info p{margin-inline:auto}.reel-info .tags{justify-content:center}.reel-screen{width:min(300px,78vw)}}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,91,31,.5)}80%,100%{box-shadow:0 0 0 22px rgba(255,91,31,0)}}
 </style>
 <section class="sec works" id="works" data-label-ar="أعمالي" data-label-en="Work">
@@ -591,18 +575,6 @@ html[data-theme=light] .hl{background:#F4EFE5}
         <button class="tab" role="tab" id="t-ads" data-k="ads" aria-selected="true"><span class="ar">الإعلانات</span><span class="en">Ads</span></button>
         <button class="tab" role="tab" id="t-photos" data-k="photos" aria-selected="false"><span class="ar">التصوير</span><span class="en">Photography</span></button>
         <button class="tab" role="tab" id="t-content" data-k="content" aria-selected="false"><span class="ar">صناعة المحتوى</span><span class="en">Content</span></button>
-      </div>
-    </div>
-    <div class="reel reveal" id="reel">
-      <div class="reel-info">
-        <h3><span class="ar">الفيديو التعريفي</span><span class="en">Showreel</span></h3>
-        <p><span class="ar">أبرز لقطاتي من الإعلانات في أقل من دقيقة.</span><span class="en">The best shots from my ads, in under a minute.</span></p>
-        <div class="tags"><span class="ar">إعلانات</span><span class="en">Ads</span><span class="ar">تصوير</span><span class="en">Photography</span><span class="ar">مونتاج</span><span class="en">Editing</span></div>
-        <button class="reel-btn" id="reelBtn" type="button"><span class="play" aria-hidden="true"></span><span class="ar">شغّل الفيديو</span><span class="en">Play the reel</span></button>
-      </div>
-      <div class="reel-screen">
-        <video id="reelVid" playsinline preload="none"></video>
-        <button class="big" id="reelBig" type="button" aria-label="Play"></button>
       </div>
     </div>
     <div class="subtabs" id="adSub" role="tablist" aria-label="نوع الإعلان">
@@ -901,7 +873,6 @@ const WORKS = {
   ]
 };
 const PORTRAIT = "images/mohaned.jpg";
-const SHOWREEL = "video/showreel.mp4", SHOWREEL_POSTER = "images/reel-poster.jpg";
 
 const root = document.documentElement;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1192,19 +1163,6 @@ function drift() {
   });
   if (!reduce) fl.style.transform = `translate3d(${mx * -24}px,${my * -18}px,0)`;
 }
-
-/* showreel */
-const reel = document.getElementById("reel"), reelVid = document.getElementById("reelVid");
-reelVid.poster = SHOWREEL_POSTER;
-function playReel() {
-  if (!reelVid.src) reelVid.src = SHOWREEL;
-  reelVid.controls = true; reel.classList.add("playing");
-  reelVid.play().catch(() => {});
-  if (innerWidth < 760) reelVid.scrollIntoView({ block: "center", behavior: "smooth" });
-}
-document.getElementById("reelBtn").addEventListener("click", playReel);
-document.getElementById("reelBig").addEventListener("click", playReel);
-reelVid.addEventListener("ended", () => { reel.classList.remove("playing"); reelVid.controls = false; reelVid.load(); });
 
 /* quote band: words rise in one by one */
 document.querySelectorAll("[data-q]").forEach(el => {
