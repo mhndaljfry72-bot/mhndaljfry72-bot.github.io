@@ -545,6 +545,11 @@ html[data-theme=light] .hl{background:#F4EFE5}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px}
 .grid.photos{display:block;columns:3 240px;column-gap:16px}
 .grid.photos .card{break-inside:avoid;margin-bottom:16px}
+.pcard button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.pcard img{display:block;height:auto}
+.pcard figcaption{position:absolute;inset:auto 0 0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(11,31,28,.85));color:var(--paper);font-weight:700;font-size:14px;pointer-events:none;opacity:0;transition:opacity .3s}
+.pcard:hover figcaption{opacity:1}
+@media (hover:none){.pcard figcaption{opacity:1}}
 .card{position:relative;border-radius:18px;overflow:hidden;background:rgba(var(--bgc),.5);text-decoration:none;color:var(--sand);display:block}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover img{transform:scale(1.04)}
@@ -872,7 +877,7 @@ const WORKS = {
       link: "https://www.instagram.com/reel/DWE8LpfAlM7/", poster: "images/content/DWE8LpfAlM7.jpg", ratio: "9/16" }
   ]
 };
-const PORTRAIT = "images/mohaned.jpg";
+const PORTRAIT = "images/mohaned2.jpg";
 
 const root = document.documentElement;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1004,8 +1009,8 @@ function renderGrid(k) {
     g.innerHTML = AD_DESIGNS.map(d => `<figure class="dcard"><button class="im" type="button" data-full="${esc(d.full)}" aria-label="${esc(d[l])}"><img src="${esc(d.src)}" alt="${esc(d[l])}" loading="lazy"></button><figcaption><b>${esc(d[l])}</b><small>${esc(by(d))}</small>${d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">${l === "ar" ? "شاهد المنشور ↖" : "View post ↗"}</a>` : ""}</figcaption></figure>`).join("");
   } else if (k === "photos") {
     const ratios = ["4/5", "1/1", "3/4", "4/3", "4/5", "1/1"];
-    g.innerHTML = list.map(p => `<figure class="card" style="margin:0 0 16px"><img src="${esc(p.src)}" alt="${esc(p[l] || "")}" loading="lazy"></figure>`).join("")
-      + ratios.slice(list.length).map((r, i) => `<div class="card slot" style="aspect-ratio:${r}">${slotLabel(k, list.length + i)}</div>`).join("");
+    g.innerHTML = list.map(p => `<figure class="card pcard" style="margin:0 0 16px"><button type="button" data-full="${esc(p.full || p.src)}" aria-label="${esc(p[l] || (l === "ar" ? "عرض الصورة" : "View photo"))}"><img src="${esc(p.src)}" alt="${esc(p[l] || "")}" loading="lazy"></button>${p[l] ? `<figcaption>${esc(p[l])}</figcaption>` : ""}</figure>`).join("")
+      + (list.length ? "" : ratios.map((r, i) => `<div class="card slot" style="aspect-ratio:${r}">${slotLabel(k, i)}</div>`).join(""));
   } else {
     const by = v => v[l === "ar" ? "byAr" : "byEn"];
     g.innerHTML = list.map(v => `<a class="card" href="${esc(v.video || v.link)}"${v.video ? ` data-video="${esc(v.video)}" data-poster="${esc(v.poster || "")}"` : ` target="_blank" rel="noopener"`} style="aspect-ratio:${esc(v.ratio || "9/16")}">${v.poster ? `<img src="${esc(v.poster)}" alt="${esc(v[l] || "")}" loading="lazy">` : ""}<span class="meta"><i></i><span class="mt"><b>${esc(v[l] || "")}</b>${by(v) ? `<small>${esc(by(v))}</small>` : ""}</span></span></a>`).join("")
