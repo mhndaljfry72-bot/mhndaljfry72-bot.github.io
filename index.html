@@ -373,7 +373,7 @@ html[data-theme=light] .hl{background:#F4EFE5}
 .lb img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .lb video{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5);background:#000;cursor:auto}
 .lb img[hidden],.lb video[hidden]{display:none}
-.lb button{position:absolute;top:16px;inset-inline-end:16px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(237,227,208,.3);background:transparent;color:#EDE3D0;font-size:24px;cursor:pointer}
+.lb .lbX{position:absolute;top:16px;inset-inline-end:16px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(237,227,208,.3);background:transparent;color:#EDE3D0;font-size:24px;cursor:pointer}
 .award h4{margin:0;font-weight:900;font-size:clamp(24px,2.4vw,32px);line-height:1.2;color:var(--paper)}
 .award p{margin:6px 0 0;font-size:17px;line-height:1.5;color:var(--sand)}
 .award .by{margin-top:10px;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--dim)}
@@ -545,6 +545,29 @@ html[data-theme=light] .hl{background:#F4EFE5}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px}
 .grid.photos{display:block;columns:3 150px;column-gap:16px}
 .grid.photos .card{break-inside:avoid;margin-bottom:16px}
+.grid.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,44vw),1fr));gap:clamp(18px,3vw,34px) clamp(14px,2.4vw,28px)}
+.album{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.acov{position:relative;display:block;aspect-ratio:4/3;margin-top:12px}
+.acov::before,.acov::after{content:"";position:absolute;inset:0;border-radius:16px;background:rgba(var(--fgc),.14);border:1px solid rgba(var(--fgc),.22);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.acov::before{transform:translateY(-12px) scale(.9);opacity:.6}
+.acov::after{transform:translateY(-6px) scale(.95);opacity:1}
+.acov img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.28);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.album:hover .acov img,.album:focus-visible .acov img{transform:translateY(4px)}
+.album:hover .acov::before{transform:translateY(-18px) scale(.9)}
+.album:hover .acov::after{transform:translateY(-9px) scale(.95)}
+.acount{position:absolute;z-index:2;top:12px;inset-inline-start:12px;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(11,31,28,.72);color:#F8F4EC;font-weight:700;font-size:13px;backdrop-filter:blur(6px)}
+.acount svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.ameta{display:block;padding:14px 4px 0}
+.ameta b{display:block;font-size:clamp(15px,1.5vw,18px);line-height:1.45}
+.ameta small{display:block;margin-top:4px;color:var(--dim);font-size:13px}
+@media (max-width:560px){.grid.albums{grid-template-columns:1fr 1fr;gap:22px 12px}.acov{margin-top:9px}.acov::before{transform:translateY(-9px) scale(.9)}.acov::after{transform:translateY(-4.5px) scale(.95)}.acov img,.acov::before,.acov::after{border-radius:12px}.acount{top:8px;inset-inline-start:8px;padding:4px 8px;font-size:12px}.ameta{padding-top:10px}.ameta b{font-size:14px}}
+.lbNav{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:1px solid rgba(237,227,208,.3);background:rgba(11,31,28,.55);color:#EDE3D0;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lbNav[hidden],.lbBar[hidden]{display:none}
+.lbNav.prev{inset-inline-start:16px}.lbNav.next{inset-inline-end:16px}
+html[dir=ltr] .lbNav{transform:scaleX(-1)}
+.lbBar{position:absolute;inset:auto 0 0;padding:18px 20px calc(18px + env(safe-area-inset-bottom));text-align:center;color:#EDE3D0;pointer-events:none}
+.lbBar b{display:block;font-size:15px}.lbBar span{display:block;margin-top:4px;font-size:13px;opacity:.75}
+@media (max-width:560px){.lbNav{width:42px;height:42px;margin-top:-21px;font-size:22px}.lbNav.prev{inset-inline-start:8px}.lbNav.next{inset-inline-end:8px}}
 .pcard button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .pcard img{display:block;height:auto}
 .pcard figcaption{position:absolute;inset:auto 0 0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(11,31,28,.85));color:var(--paper);font-weight:700;font-size:14px;pointer-events:none;opacity:0;transition:opacity .3s}
@@ -596,7 +619,7 @@ html[data-theme=light] .hl{background:#F4EFE5}
   </div>
 </section>
 
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true"><button type="button" aria-label="إغلاق">×</button><img id="lbImg" alt=""><video id="lbVid" controls playsinline preload="none" hidden></video></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true"><button type="button" class="lbX" aria-label="إغلاق">×</button><button type="button" class="lbNav prev" id="lbPrev" aria-label="السابقة" hidden>›</button><button type="button" class="lbNav next" id="lbNext" aria-label="التالية" hidden>‹</button><div class="lbBar" id="lbBar" hidden><b id="lbTitle"></b><span id="lbCount" dir="ltr"></span></div><img id="lbImg" alt=""><video id="lbVid" controls playsinline preload="none" hidden></video></div>
 
 <!-- ============ clients ============ -->
 <style>
@@ -804,30 +827,12 @@ const WORKS = {
       link: "https://www.instagram.com/share/FTb2Mky_D", poster: "images/works/ad-nada.jpg", ratio: "9/16" },
   ],
   photos: [
-    { src: "images/photos/p00.jpg", full: "images/photos/p00-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p01.jpg", full: "images/photos/p01-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p02.jpg", full: "images/photos/p02-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p16.jpg", full: "images/photos/p16-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p04.jpg", full: "images/photos/p04-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p05.jpg", full: "images/photos/p05-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p06.jpg", full: "images/photos/p06-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p07.jpg", full: "images/photos/p07-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p08.jpg", full: "images/photos/p08-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p09.jpg", full: "images/photos/p09-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p10.jpg", full: "images/photos/p10-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p11.jpg", full: "images/photos/p11-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p12.jpg", full: "images/photos/p12-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p13.jpg", full: "images/photos/p13-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p14.jpg", full: "images/photos/p14-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p15.jpg", full: "images/photos/p15-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p03.jpg", full: "images/photos/p03-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p17.jpg", full: "images/photos/p17-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p18.jpg", full: "images/photos/p18-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p19.jpg", full: "images/photos/p19-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p20.jpg", full: "images/photos/p20-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p21.jpg", full: "images/photos/p21-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p22.jpg", full: "images/photos/p22-full.jpg", ar: "", en: "" },
-    { src: "images/photos/p23.jpg", full: "images/photos/p23-full.jpg", ar: "", en: "" }
+    { ar: "نحو مساحات أكثر دعماً للمنظمات", en: "Toward more supportive spaces for organizations", byAr: "منظمة ممكن", byEn: "Moomken Organization", photos: ["images/photos/b1", "images/photos/b2", "images/photos/b3", "images/photos/b4", "images/photos/b5", "images/photos/b6"] },
+    { ar: "المرأة في الحياة العامة", en: "Women in public life", byAr: "منظمة ممكن", byEn: "Moomken Organization", photos: ["images/photos/c1", "images/photos/c2", "images/photos/c3", "images/photos/c4", "images/photos/c5", "images/photos/c6"] },
+    { ar: "خطوات صغيرة.. لوعي بيئي أكبر", en: "Small steps, bigger environmental awareness", byAr: "منظمة ممكن", byEn: "Moomken Organization", photos: ["images/photos/a1", "images/photos/a2", "images/photos/a3", "images/photos/a4", "images/photos/a5", "images/photos/a6"] },
+    { ar: "جلسة الشباب في مركز الموارد", en: "Youth session at the Resource Centre", byAr: "منظمة ممكن", byEn: "Moomken Organization", photos: ["images/photos/d1", "images/photos/d2", "images/photos/d3", "images/photos/d4", "images/photos/d5", "images/photos/d6"] },
+    { ar: "ختام مشروع الترابط المجتمعي MSCS", en: "Closing of the MSCS social cohesion project", byAr: "منظمة ممكن", byEn: "Moomken Organization", photos: ["images/photos/e1", "images/photos/e2", "images/photos/e3", "images/photos/e4", "images/photos/e5"] },
+    { ar: "خطوات عملية لتعزيز الترابط المجتمعي", en: "Practical steps for social cohesion", byAr: "منظمة ممكن", byEn: "Moomken Organization", photos: ["images/photos/f1", "images/photos/f2", "images/photos/f3", "images/photos/f4", "images/photos/f5"] }
   ],
   content: [
     { ar: "مشيتنا للصحراء", en: "Our walk to the desert", byAr: "106 ألف مشاهدة", byEn: "106K views",
@@ -1033,9 +1038,9 @@ function renderGrid(k) {
     g.className = "grid designs";
     g.innerHTML = AD_DESIGNS.map(d => `<figure class="dcard"><button class="im" type="button" data-full="${esc(d.full)}" aria-label="${esc(d[l])}"><img src="${esc(d.src)}" alt="${esc(d[l])}" loading="lazy"></button><figcaption><b>${esc(d[l])}</b><small>${esc(by(d))}</small>${d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">${l === "ar" ? "شاهد المنشور ↖" : "View post ↗"}</a>` : ""}</figcaption></figure>`).join("");
   } else if (k === "photos") {
-    const ratios = ["4/5", "1/1", "3/4", "4/3", "4/5", "1/1"];
-    g.innerHTML = list.map(p => `<figure class="card pcard" style="margin:0 0 16px"><button type="button" data-full="${esc(p.full || p.src)}" aria-label="${esc(p[l] || (l === "ar" ? "عرض الصورة" : "View photo"))}"><img src="${esc(p.src)}" alt="${esc(p[l] || "")}" loading="lazy"></button>${p[l] ? `<figcaption>${esc(p[l])}</figcaption>` : ""}</figure>`).join("")
-      + (list.length ? "" : ratios.map((r, i) => `<div class="card slot" style="aspect-ratio:${r}">${slotLabel(k, i)}</div>`).join(""));
+    const by = v => v[l === "ar" ? "byAr" : "byEn"];
+    g.className = "grid albums";
+    g.innerHTML = list.map((a, i) => `<button type="button" class="album" data-album="${i}" aria-label="${esc(a[l])}"><span class="acov"><img src="${esc(a.photos[0])}.jpg" alt="" loading="lazy"><span class="acount" dir="ltr">${a.photos.length}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2.5"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17"/></svg></span></span><span class="ameta"><b>${esc(a[l])}</b><small>${esc(by(a))} · ${a.photos.length} ${l === "ar" ? "صور" : "photos"}</small></span></button>`).join("");
   } else {
     const by = v => v[l === "ar" ? "byAr" : "byEn"];
     g.innerHTML = list.map(v => `<a class="card" href="${esc(v.video || v.link)}"${v.video ? ` data-video="${esc(v.video)}" data-poster="${esc(v.poster || "")}"` : ` target="_blank" rel="noopener"`} style="aspect-ratio:${esc(v.ratio || "9/16")}">${v.poster ? `<img src="${esc(v.poster)}" alt="${esc(v[l] || "")}" loading="lazy">` : ""}<span class="meta"><i></i><span class="mt"><b>${esc(v[l] || "")}</b>${by(v) ? `<small>${esc(by(v))}</small>` : ""}</span></span></a>`).join("")
@@ -1208,15 +1213,47 @@ new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { qb
 
 /* award photos open full size */
 const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbVid = document.getElementById("lbVid");
-const lbClose = () => { lb.hidden = true; lbImg.src = ""; lbVid.pause(); lbVid.removeAttribute("src"); lbVid.load(); document.body.style.overflow = ""; };
+let gal = null;
+const lbPrev = document.getElementById("lbPrev"), lbNext = document.getElementById("lbNext"), lbBar = document.getElementById("lbBar");
+const galShow = on => { lbPrev.hidden = lbNext.hidden = lbBar.hidden = !on; };
+const lbClose = () => { lb.hidden = true; gal = null; galShow(false); lbImg.src = ""; lbVid.pause(); lbVid.removeAttribute("src"); lbVid.load(); document.body.style.overflow = ""; };
+const galGo = i => {
+  if (!gal) return;
+  const n = gal.list.length; gal.i = (i + n) % n;
+  lbImg.src = gal.list[gal.i] + "-full.jpg";
+  document.getElementById("lbCount").textContent = (gal.i + 1) + " / " + n;
+  [1, -1].forEach(d => { const im = new Image(); im.src = gal.list[(gal.i + d + n) % n] + "-full.jpg"; });
+};
+const galStep = d => galGo(gal.i + d);
+lbPrev.addEventListener("click", e => { e.stopPropagation(); galStep(-1); });
+lbNext.addEventListener("click", e => { e.stopPropagation(); galStep(1); });
+let tx = null;
+lb.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener("touchend", e => {
+  if (!gal || tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 40) { const rtl = getComputedStyle(lb).direction === "rtl"; galStep((dx > 0) === rtl ? 1 : -1); lb.dataset.swiped = "1"; setTimeout(() => delete lb.dataset.swiped, 400); }
+});
 document.addEventListener("click", e => {
+  const al = e.target.closest("[data-album]");
+  if (al) {
+    const a = WORKS.photos[+al.dataset.album]; if (!a) return;
+    e.preventDefault(); gal = { list: a.photos, i: 0 };
+    document.getElementById("lbTitle").textContent = a[root.lang] || a.ar;
+    lbVid.hidden = true; lbImg.hidden = false; lbImg.alt = a[root.lang] || ""; galShow(true); galGo(0);
+    lb.hidden = false; document.body.style.overflow = "hidden"; return;
+  }
   const v = e.target.closest("[data-video]");
   if (v) { e.preventDefault(); lbImg.hidden = true; lbVid.hidden = false; lbVid.poster = v.dataset.poster || ""; lbVid.src = v.dataset.video; lb.hidden = false; document.body.style.overflow = "hidden"; lbVid.play().catch(() => {}); return; }
   const el = e.target.closest("[data-full]"); if (!el) return;
   e.preventDefault(); lbVid.hidden = true; lbImg.hidden = false; lbImg.src = el.dataset.full; lbImg.alt = (el.querySelector("img") || {}).alt || ""; lb.hidden = false; document.body.style.overflow = "hidden";
 });
-lb.addEventListener("click", e => { if (e.target !== lbVid) lbClose(); });
-addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) lbClose(); });
+lb.addEventListener("click", e => { if (lb.dataset.swiped) return; if (gal && e.target === lbImg) { galStep(1); return; } if (e.target !== lbVid) lbClose(); });
+addEventListener("keydown", e => {
+  if (lb.hidden) return;
+  if (e.key === "Escape") lbClose();
+  else if (gal && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { const rtl = getComputedStyle(lb).direction === "rtl"; galStep((e.key === "ArrowLeft") === rtl ? 1 : -1); }
+});
 
 /* process rail fills as you read the steps */
 const stepsEl = document.getElementById("steps"), stEls = [...stepsEl.querySelectorAll(".st")];
